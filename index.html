@@ -696,6 +696,24 @@ html:not(.js) .k-ster{display:none}
   .glos.dluga blockquote{font-size:1.06rem;line-height:1.5}
   .glos.krotka blockquote{font:600 1.5rem/1.2 var(--tytul);font-variation-settings:"SOFT" 100,"WONK" 1}
   .droga li.ma-uw{margin-bottom:58px}
+  /* telefon: stopy idą z góry na dół (palce w dół), na zmianę lewa i prawa */
+  .slady li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;width:224px;height:400px;min-height:0;padding:72px 38px 0}
+  .slady li.prawa{padding:72px 38px 0}
+  .slady li.lewa{align-self:flex-start;justify-self:start;margin-left:6px}
+  .slady li.prawa{align-self:flex-end;justify-self:end;margin-right:6px}
+  .slady li:nth-child(n+2),.scena-f .droga li:nth-child(n+2){margin-top:-56px}
+  .slady .st-ram{inset:auto;left:50%;top:50%;width:400px;height:224px;translate:-50% -50%;rotate:90deg}
+  .slady .lewa .st-ram{transform:scaleY(-1)}
+  .slady .prawa .st-ram{transform:none}
+  .slady .nr{align-self:center}
+  .slady h3{padding-top:0;font-size:1.2rem}
+  .droga .gotowe{right:auto;left:calc(50% - 17px);top:26px}
+  .droga .uwaga-s{left:auto;right:0;width:calc(100vw - 44px)}
+  .droga li.ma-uw{margin-bottom:130px}
+  /* telefon: hero ma wysokość okna; strona startuje przewinięta pod menu, żeby było widać rozwijanie dywanu */
+  .hero{height:calc(100svh + 58px);min-height:640px}
+  .js .pasek{transition:transform .35s ease-out}
+  .js .pasek.schowany{transform:translateY(110%)}
   /* telefon: najpierw pytania, potem trzy stopy, na końcu formularz */
   .scena-f .f-pyt{order:1}
   .scena-f .droga li:nth-child(1){order:2}
@@ -1290,9 +1308,16 @@ html:not(.js) .k-ster{display:none}
   (function () {
     var sc = d.querySelector('.scena-f'); if (!sc) return;
     var droga = sc.querySelector('.droga'), st = [].slice.call(droga.children), f = sc.querySelector('.formularz'), ile = f.querySelector('.wybrano b');
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (w, o) {
-      if (w[0].isIntersecting) { droga.classList.add('jest'); sc.classList.add('wjazd', 'w-oknie'); o.disconnect(); }
-    }, { threshold: .5 }).observe(window.matchMedia('(max-width:999.98px)').matches ? sc.querySelector('.czarne') : st[0]);
+    var tel = window.matchMedia('(max-width:999.98px)').matches;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (w, o) {
+        if (w[0].isIntersecting) { droga.classList.add('jest'); if (!tel) sc.classList.add('wjazd', 'w-oknie'); o.disconnect(); }
+      }, { threshold: tel ? .3 : .5 }).observe(st[0]);
+      /* telefon: pytania stoją przed stopami, więc sekcja odsłania się, gdy tylko wejdzie w okno */
+      if (tel) new IntersectionObserver(function (w, o) {
+        if (w[0].isIntersecting) { sc.classList.add('wjazd', 'w-oknie'); o.disconnect(); }
+      }, { rootMargin: '0px 0px -15% 0px' }).observe(sc);
+    }
     else { droga.classList.add('jest'); sc.classList.add('wjazd'); }
     f.addEventListener('change', function () { ile.textContent = f.querySelectorAll('.atr input:checked').length; });
     f.addEventListener('submit', function () {
@@ -1374,6 +1399,16 @@ html:not(.js) .k-ster{display:none}
 
   /* wejście hero: po 2,7 s odjazd kamery (2,2 s); korona siada na „R”, gdy tytuł już stoi */
   function siadaj() { if (gotowa) return; pomiar(); gotowa = true; brudne = true; }
+  /* telefon: start pod menu, dolny pasek chowa się, dopóki widać przyciski hero */
+  (function () {
+    if (!window.matchMedia('(max-width:999.98px)').matches) return;
+    var nag = d.querySelector('.naglowek'), pas = d.querySelector('.pasek'), dz = d.querySelector('.hero .dzialania');
+    if (nag && !location.hash && window.scrollY < 5) window.scrollTo(0, Math.round(nag.getBoundingClientRect().bottom + window.scrollY));
+    if (pas && dz && 'IntersectionObserver' in window) {
+      pas.classList.add('schowany');
+      new IntersectionObserver(function (w) { pas.classList.toggle('schowany', w[0].isIntersecting); }).observe(dz);
+    }
+  })();
   function koniec() { root.classList.remove('wej', 'odjazd', 'szybko'); siadaj(); pomiar(); brudne = true; }
   function pomin() {
     if (!root.classList.contains('wej') || root.classList.contains('szybko')) return;
