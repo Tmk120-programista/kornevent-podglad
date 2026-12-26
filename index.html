@@ -129,6 +129,8 @@ h2{font-weight:900;font-size:2.5rem;line-height:.98;letter-spacing:-.02em}
 .wej.odjazd .hero .dzialania{transition-delay:1.35s}
 .wej.szybko .hero *,.wej.szybko .dym-hero{transition-duration:.4s !important;transition-delay:0s !important}
 .wej.szybko .kadr{animation-duration:.01s;animation-delay:0s}
+/* po wejściu dywan zostaje rozwinięty: bez tego powrót czasu animacji po pominięciu puszczał ją drugi raz */
+.po-wej .kadr{animation:none}
 
 .trasa{position:relative;overflow-x:clip}
 .sekcja{position:relative;width:var(--C);margin-inline:auto;padding-block:36px}
@@ -1400,16 +1402,17 @@ html:not(.js) .k-ster{display:none}
   /* wejście hero: po 2,7 s odjazd kamery (2,2 s); korona siada na „R”, gdy tytuł już stoi */
   function siadaj() { if (gotowa) return; pomiar(); gotowa = true; brudne = true; }
   /* telefon: start pod menu, dolny pasek chowa się, dopóki widać przyciski hero */
+  var prog = 10;
   (function () {
     if (!window.matchMedia('(max-width:999.98px)').matches) return;
     var nag = d.querySelector('.naglowek'), pas = d.querySelector('.pasek'), dz = d.querySelector('.hero .dzialania');
-    if (nag && !location.hash && window.scrollY < 5) window.scrollTo(0, Math.round(nag.getBoundingClientRect().bottom + window.scrollY));
+    if (nag && !location.hash && window.scrollY < 5) { var cel = Math.round(nag.getBoundingClientRect().bottom + window.scrollY); prog = cel + 10; window.scrollTo(0, cel); }
     if (pas && dz && 'IntersectionObserver' in window) {
       pas.classList.add('schowany');
       new IntersectionObserver(function (w) { pas.classList.toggle('schowany', w[0].isIntersecting); }).observe(dz);
     }
   })();
-  function koniec() { root.classList.remove('wej', 'odjazd', 'szybko'); siadaj(); pomiar(); brudne = true; }
+  function koniec() { root.classList.add('po-wej'); root.classList.remove('wej', 'odjazd', 'szybko'); siadaj(); pomiar(); brudne = true; }
   function pomin() {
     if (!root.classList.contains('wej') || root.classList.contains('szybko')) return;
     zegary.forEach(clearTimeout);
@@ -1422,7 +1425,7 @@ html:not(.js) .k-ster{display:none}
     if (e.pointerType !== 'mouse') return;
     kx = e.clientX; ky = e.clientY; brudne = true;
   }, { passive: true });
-  addEventListener('scroll', function () { brudne = true; if (scrollY > 10) { root.classList.add('dym-szybko'); pomin(); } }, { passive: true });
+  addEventListener('scroll', function () { brudne = true; if (scrollY > prog) { root.classList.add('dym-szybko'); pomin(); } }, { passive: true });
   addEventListener('resize', function () { pomiar(); brudne = true; });
   if ('ResizeObserver' in window) new ResizeObserver(function () { pomiar(); brudne = true; }).observe(d.body);
 
@@ -1492,7 +1495,7 @@ html:not(.js) .k-ster{display:none}
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { pomiar(); brudne = true; });
   addEventListener('load', function () { pomiar(); brudne = true; });
   if (rm) koniec();
-  else if (scrollY > 10) pomin();
+  else if (scrollY > prog) pomin();
   else { zegary.push(setTimeout(function () { root.classList.add('odjazd'); }, 2700), setTimeout(siadaj, matchMedia('(min-width:1000px)').matches ? 4250 : 700), setTimeout(koniec, 4950)); }
   requestAnimationFrame(klatka);
 })();
