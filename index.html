@@ -696,6 +696,12 @@ html:not(.js) .k-ster{display:none}
   .glos.dluga blockquote{font-size:1.06rem;line-height:1.5}
   .glos.krotka blockquote{font:600 1.5rem/1.2 var(--tytul);font-variation-settings:"SOFT" 100,"WONK" 1}
   .droga li.ma-uw{margin-bottom:58px}
+  /* telefon: najpierw pytania, potem trzy stopy, na końcu formularz */
+  .scena-f .f-pyt{order:1}
+  .scena-f .droga li:nth-child(1){order:2}
+  .scena-f .droga li:nth-child(2){order:3}
+  .scena-f .droga li:nth-child(3){order:4}
+  .scena-f .f-form{order:5;margin-top:34px}
 }
 @media (min-width:1000px){
   .hero h1 .nadt{margin-bottom:46px;font-size:.94rem;letter-spacing:.16em;text-transform:uppercase}
@@ -1286,7 +1292,7 @@ html:not(.js) .k-ster{display:none}
     var droga = sc.querySelector('.droga'), st = [].slice.call(droga.children), f = sc.querySelector('.formularz'), ile = f.querySelector('.wybrano b');
     if ('IntersectionObserver' in window) new IntersectionObserver(function (w, o) {
       if (w[0].isIntersecting) { droga.classList.add('jest'); sc.classList.add('wjazd', 'w-oknie'); o.disconnect(); }
-    }, { threshold: .5 }).observe(st[0]);
+    }, { threshold: .5 }).observe(window.matchMedia('(max-width:999.98px)').matches ? sc.querySelector('.czarne') : st[0]);
     else { droga.classList.add('jest'); sc.classList.add('wjazd'); }
     f.addEventListener('change', function () { ile.textContent = f.querySelectorAll('.atr input:checked').length; });
     f.addEventListener('submit', function () {
