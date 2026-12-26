@@ -716,6 +716,21 @@ html:not(.js) .k-ster{display:none}
   .dl-btn{grid-column:1 / -1;justify-self:start;margin-top:40px}
 }
 
+/* gdzie dojeżdżamy */
+.dojazd ul{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.dojazd li{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--linia);border-radius:999px;font-weight:600;line-height:1.2}
+.dojazd li.glowna{border-color:transparent;background:var(--zloto-przycisk);color:#140d00;font-weight:800}
+.dojazd .doj-pyt{margin-top:18px}
+.dojazd .zast{margin-top:20px}
+.js:not(.rm) .dojazd li{opacity:0;transform:translateY(12px) scale(.9)}
+.js:not(.rm) .dojazd.jest li{opacity:1;transform:none;transition:opacity .35s ease-out calc(var(--i) * .06s), transform .45s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * .06s)}
+@media (min-width:1000px){
+  section.dojazd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
+  .dojazd ul{margin-top:10px;gap:10px}
+  .dojazd li{min-height:48px;padding:0 20px;font-size:1.1rem}
+}
+.onas .dojazd{margin-top:28px}
+.onas .dojazd h3{font:800 1.9rem/1.05 var(--tytul);font-variation-settings:"SOFT" 100,"WONK" 1}
 /* ===== poprawki po ocenie krytyka ===== */
 .formularz .para{display:grid;gap:16px}
 .kafel h3,.co h3,.okz-kafle h3{color:#f1d584}
@@ -985,6 +1000,18 @@ html:not(.js) .k-ster{display:none}
   </section>
 
   <!-- FAQ -->
+  <section class="sekcja dojazd" id="dojazd">
+    <div class="czarne dojazd-t">
+      <h2 class="metal" data-korona="46 21 -9 .8"><span>Gdzie</span> <span>dojeżdżamy</span></h2>
+      <p class="wstep">Z fotobudką 360° dojeżdżamy na imprezy w Częstochowie i w okolicznych miejscowościach: na sale weselne, do firm, szkół i ogrodów. Platformę przywozimy i rozstawiamy sami.</p>
+    </div>
+    <div class="czarne dojazd-l">
+      <ul><li class="glowna" style="--i:0">Częstochowa</li><li style="--i:1">Blachownia</li><li style="--i:2">Kłobuck</li><li style="--i:3">Myszków</li><li style="--i:4">Lubliniec</li><li style="--i:5">Koniecpol</li><li style="--i:6">Poraj</li><li style="--i:7">Olsztyn</li><li style="--i:8">Żarki</li><li style="--i:9">Krzepice</li><li style="--i:10">Koziegłowy</li><li style="--i:11">Mykanów</li></ul>
+      <p class="doj-pyt">Twojej miejscowości nie ma na liście? <a href="#wycena">Wpisz ją w formularzu</a>, odpowiemy, czy dojedziemy.</p>
+      <div class="zast"><p class="brak">Do potwierdzenia przez firmę: lista miejscowości i zasady dojazdu poza Częstochowę.</p></div>
+    </div>
+  </section>
+
   <section class="sekcja faq" id="faq">
     <div class="czarne"><h2 class="metal" data-korona="46 21 -9 .8"><span>Pytania</span> <span>o fotobudkę 360°</span></h2></div>
     <ul class="pytania">
@@ -1555,6 +1582,13 @@ html:not(.js) .k-ster{display:none}
   b.addEventListener('click', function () { ust(b.getAttribute('aria-expanded') !== 'true'); });
   n.addEventListener('click', function (e) { if (e.target.closest('a')) ust(false); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { ust(false); b.focus(); } });
+})();
+</script>
+<script>
+(function () {
+  var s = document.querySelector('.dojazd'); if (!s) return;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (w, o) { if (w[0].isIntersecting) { s.classList.add('jest'); o.disconnect(); } }, { threshold: .25 }).observe(s);
+  else s.classList.add('jest');
 })();
 </script>
 </body>

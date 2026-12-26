@@ -648,10 +648,12 @@ html:not(.js) .k-ster{display:none}
 .js:not(.rm) .dojazd li{opacity:0;transform:translateY(12px) scale(.9)}
 .js:not(.rm) .dojazd.jest li{opacity:1;transform:none;transition:opacity .35s ease-out calc(var(--i) * .06s), transform .45s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * .06s)}
 @media (min-width:1000px){
-  .dojazd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
+  section.dojazd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
   .dojazd ul{margin-top:10px;gap:10px}
   .dojazd li{min-height:48px;padding:0 20px;font-size:1.1rem}
 }
+.onas .dojazd{margin-top:28px}
+.onas .dojazd h3{font:800 1.9rem/1.05 var(--tytul);font-variation-settings:"SOFT" 100,"WONK" 1}
 /* ===== poprawki po ocenie krytyka ===== */
 .formularz .para{display:grid;gap:16px}
 .kafel h3,.co h3,.okz-kafle h3{color:#f1d584}
@@ -922,7 +924,12 @@ html:not(.js) .k-ster{display:none}
       <p>Nie zostawiamy sprzętu pod drzwiami. Na miejsce przyjeżdża nasza ekipa: obsługa fotobudek, animatorki i hostessy. Sami przywozimy, rozstawiamy, pilnujemy wszystkiego w trakcie i sprzątamy po sobie, żeby gospodarze mogli po prostu bawić się z gośćmi.</p>
       <p>Jeździmy na wesela, urodziny, imprezy firmowe i festyny w Częstochowie i okolicach. Bywa, że ratujemy czyjeś wesele dwa dni przed terminem, i bywa, że z tym samym klientem pracujemy od wielu lat.</p>
       <p>W Google mamy średnią 4,8 ze 141 opinii. Najczęściej wracają w nich trzy rzeczy: jesteśmy na czas, łatwo się z nami dogadać i wszystko jest dopięte na ostatni guzik.</p>
-      <!--onas-dodatki--><div class="zast"><p class="brak">Do uzupełnienia przez firmę: od którego roku działamy, ile imprez rocznie, zdjęcie Michała i ekipy.</p></div><!--/onas-dodatki-->
+      <!--onas-dodatki--><div class="dojazd" id="dojazd">
+        <h3 class="metal"><span>Gdzie dojeżdżamy</span></h3>
+        <ul><li class="glowna" style="--i:0">Częstochowa</li><li style="--i:1">Blachownia</li><li style="--i:2">Kłobuck</li><li style="--i:3">Myszków</li><li style="--i:4">Lubliniec</li><li style="--i:5">Koniecpol</li><li style="--i:6">Poraj</li><li style="--i:7">Olsztyn</li><li style="--i:8">Żarki</li><li style="--i:9">Krzepice</li><li style="--i:10">Koziegłowy</li><li style="--i:11">Mykanów</li></ul>
+        <p class="doj-pyt">Twojej miejscowości nie ma na liście? <a href="#wycena">Wpisz ją w formularzu</a>, odpowiemy, czy dojedziemy.</p>
+      </div>
+      <div class="zast"><p class="brak">Do uzupełnienia przez firmę: od którego roku działamy, ile imprez rocznie, zdjęcie Michała i ekipy. Do potwierdzenia: lista miejscowości i zasady dojazdu poza Częstochowę.</p></div><!--/onas-dodatki-->
       <a class="wiecej" href="wkrotce/">Więcej o nas</a>
     </div>
   </section>
@@ -953,18 +960,6 @@ html:not(.js) .k-ster{display:none}
   </section>
 
   <!-- FINAŁ: trzy kroki, formularz i pytania w jednej scenie -->
-  <section class="sekcja dojazd" id="dojazd">
-    <div class="czarne dojazd-t">
-      <h2 class="metal" data-korona="46 21 -9 .8"><span>Gdzie</span> <span>dojeżdżamy</span></h2>
-      <p class="wstep">Korn Event dojeżdża z atrakcjami na imprezy w Częstochowie i w okolicznych miejscowościach: na sale weselne, do firm, szkół i ogrodów. Sprzęt przywozimy i rozstawiamy sami.</p>
-    </div>
-    <div class="czarne dojazd-l">
-      <ul><li class="glowna" style="--i:0">Częstochowa</li><li style="--i:1">Blachownia</li><li style="--i:2">Kłobuck</li><li style="--i:3">Myszków</li><li style="--i:4">Lubliniec</li><li style="--i:5">Koniecpol</li><li style="--i:6">Poraj</li><li style="--i:7">Olsztyn</li><li style="--i:8">Żarki</li><li style="--i:9">Krzepice</li><li style="--i:10">Koziegłowy</li><li style="--i:11">Mykanów</li></ul>
-      <p class="doj-pyt">Twojej miejscowości nie ma na liście? <a href="#wycena">Wpisz ją w formularzu</a>, odpowiemy, czy dojedziemy.</p>
-      <div class="zast"><p class="brak">Do potwierdzenia przez firmę: lista miejscowości i zasady dojazdu poza Częstochowę.</p></div>
-    </div>
-  </section>
-
   <section class="sekcja final kroki scena-f" id="wycena">
     <div class="czarne">
       <h2 class="metal" data-korona="46 21 -9 .8"><span>Komu rozwinąć</span> <span>dywan?</span></h2>
