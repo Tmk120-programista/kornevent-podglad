@@ -787,7 +787,8 @@ html:not(.js) .k-ster{display:none}
   .js .naglowek nav a + a{border-top:1px solid var(--linia)}
   .menu-otw .naglowek{z-index:48}
   /* o nas: logo o połowę mniejsze */
-  .sekcja.onas .onas-logo{max-width:52%;margin:0 auto}
+  .sekcja.onas{overflow-x:clip}
+  .sekcja.onas .onas-logo{max-width:96%;margin:26px auto 34px;scale:1.5}
   /* opinie: szersze karty, krótka opinia większym pismem */
   .scianka .slajd{flex-basis:90%}
   .glos{padding:16px 16px 14px}
@@ -810,7 +811,6 @@ html:not(.js) .k-ster{display:none}
   .droga .uwaga-s{left:auto;right:0;width:calc(100vw - 44px)}
   .droga li.ma-uw{margin-bottom:130px}
   /* telefon: hero ma wysokość okna; strona startuje przewinięta pod menu, żeby było widać rozwijanie dywanu */
-  .hero{height:calc(100svh + 58px);min-height:640px}
   .js .pasek{transition:transform .35s ease-out}
   .js .pasek.schowany{transform:translateY(110%)}
 }
@@ -990,6 +990,12 @@ html:not(.js) .k-ster{display:none}
       <p class="wstep">Korn Event to firma eventowa z Częstochowy. Prowadzi ją Michał: z nim ustalasz szczegóły od pierwszego telefonu do końca imprezy.</p>
       <p>Na miejsce przyjeżdża nasza ekipa: obsługa fotobudek, animatorki i hostessy. Sprzęt przywozimy, rozstawiamy i obsługujemy sami, a goście piszą potem, że wszystko było dopięte na ostatni guzik.</p>
       
+      <div class="dojazd" id="dojazd">
+        <h3 class="metal"><span>Gdzie dojeżdżamy</span></h3>
+        <ul><li class="glowna" style="--i:0">Częstochowa</li><li style="--i:1">Blachownia</li><li style="--i:2">Kłobuck</li><li style="--i:3">Myszków</li><li style="--i:4">Lubliniec</li><li style="--i:5">Koniecpol</li><li style="--i:6">Poraj</li><li style="--i:7">Olsztyn</li><li style="--i:8">Żarki</li><li style="--i:9">Krzepice</li><li style="--i:10">Koziegłowy</li><li style="--i:11">Mykanów</li></ul>
+        <p class="doj-pyt">Twojej miejscowości nie ma na liście? <a href="#wycena">Wpisz ją w formularzu</a>, odpowiemy, czy dojedziemy.</p>
+      </div>
+      <div class="zast"><p class="brak">Do potwierdzenia przez firmę: lista miejscowości i zasady dojazdu poza Częstochowę.</p></div>
       <a class="wiecej" href="../wkrotce/">Więcej o nas</a>
     </div>
     <ul class="liczby">
@@ -1000,18 +1006,6 @@ html:not(.js) .k-ster{display:none}
   </section>
 
   <!-- FAQ -->
-  <section class="sekcja dojazd" id="dojazd">
-    <div class="czarne dojazd-t">
-      <h2 class="metal" data-korona="46 21 -9 .8"><span>Gdzie</span> <span>dojeżdżamy</span></h2>
-      <p class="wstep">Z fotobudką 360° dojeżdżamy na imprezy w Częstochowie i w okolicznych miejscowościach: na sale weselne, do firm, szkół i ogrodów. Platformę przywozimy i rozstawiamy sami.</p>
-    </div>
-    <div class="czarne dojazd-l">
-      <ul><li class="glowna" style="--i:0">Częstochowa</li><li style="--i:1">Blachownia</li><li style="--i:2">Kłobuck</li><li style="--i:3">Myszków</li><li style="--i:4">Lubliniec</li><li style="--i:5">Koniecpol</li><li style="--i:6">Poraj</li><li style="--i:7">Olsztyn</li><li style="--i:8">Żarki</li><li style="--i:9">Krzepice</li><li style="--i:10">Koziegłowy</li><li style="--i:11">Mykanów</li></ul>
-      <p class="doj-pyt">Twojej miejscowości nie ma na liście? <a href="#wycena">Wpisz ją w formularzu</a>, odpowiemy, czy dojedziemy.</p>
-      <div class="zast"><p class="brak">Do potwierdzenia przez firmę: lista miejscowości i zasady dojazdu poza Częstochowę.</p></div>
-    </div>
-  </section>
-
   <section class="sekcja faq" id="faq">
     <div class="czarne"><h2 class="metal" data-korona="46 21 -9 .8"><span>Pytania</span> <span>o fotobudkę 360°</span></h2></div>
     <ul class="pytania">
